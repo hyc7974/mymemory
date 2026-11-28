@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <style>
+      * {
+      box-sizing: border-box;
+      }
+
+body {
+        background-image: url('bg.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed; 
+        background-repeat: no-repeat;
+    
+        font-family: "Microsoft YaHei", sans-serif;
+        min-height: 100vh;
+        margin: 0;
+
+        overflow-x: hidden;
+      }
+
+          .profile-card {
+            width: 100vw !important;      
+            max-width: none !important;   
+            margin: 0 !important;         
+            padding: 60px 20px;
+            background: transparent; 
+            background-color: rgba(245, 245, 220, 0.85);
+            border-radius: 0 !important;  
+            box-sizing: border-box;
+            text-align: center;
+          }
+
+          h1 {
+            margin-bottom: 30px;
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            font-size: 28px;
+          }
+
+          p {
+            margin: 15px 0;
+            font-size: 18px;
+            color: #333;
+            letter-spacing: 2px;
+          }
+
+          .label{
+            display: inline-block;
+            min-width: 60px;
+            text-align: left;
+
+            font-weight: bold;
+            color: #555;
+          }
+
+        h1 {
+          font-size: 40px;
+          color: #e74c3c;
+        }
+
+        .nickname, .hobby, .personality, .temperament, .location, .hometown {
+          font-size: 24px;
+          color: black;
+        }
+        .gap {
+  margin-left: 150px;
+}
+
+        .container {
+          display: flex;
+          justify-content: center;
+          max-width: 1000px;
+          margin: 0 auto;
+          min-height: 100vh;
+        }
+
+        .left-side, .right-side {
+          width: 45%;
+          padding: 20px;
+          background-color: rgba(245, 245, 220, 0.7);
+        
+        }
+
+        .left-side {
+          text-align: left;
+          border-right: 2px solid #ddd;
+        }
+
+        .right-side {
+          text-align: left;
+        }
+
+        .portfolio-section {
+          padding: 30px 20px;
+          background: transparent;
+          border-radius: 0;
+          background-color: rgba(245, 245, 220, 0.85);
+        }
+
+        .portfolio-section h2 {
+          color: #d9534f;
+          text-align: center;
+          margin-top: 0;
+        }
+
+        .portfolio-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+          gap: 20px;
+          margin-top: 20px;
+        }
+
+        .card {
+          background-color: #fff;
+          padding: 20px;
+          border-radius: 8px;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+          transition: transform 0.3s;
+        }
+
+        .card:hover {
+          transform: translateY(-5px);
+        }
+
+        .card-img {
+          width: 100%;
+          height: 160px;
+          background-color: #f8f9fa;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          font-size: 50px;
+          border-radius: 4px;
+          margin-bottom: 15px;
+          object-fit: cover;
+        }
+
+        .card h3 {
+          margin: 0 0 10px 0;
+          font-size: 18px;
+          color: #333;        
+        }
+
+        .card p {
+          margin: 0;
+          font-size: 14px;
+          color: #666;
+          line-height: 1.5;
+        }
+
+        .contact-section {
+            width: 100%;
+            margin: 0; 
+            padding: 60px 20px 100px 20px; 
+            background: transparent;
+            background-color: rgba(245, 245, 220, 0.85);
+            text-align: center;
+            border-radius: 0;
+    
+            min-height: 200px;
+        }
+
+        .contact-section h2 {
+            color: #d9534f; 
+            margin-top: 0;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px; 
+            flex-wrap: wrap; 
+            margin: 20px 0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px; 
+            font-size: 16px;
+        }
+
+
+        .contact-item .icon {
+            font-size: 20px;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        .hero {
+          height: 100vh;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        .hero-content {
+          text-align: center;
+          color: #fff;
+          text-shadow: 0 2px 8px rgba(
+            0, 0, 0, 0.5);
+        }
+
+        .hero-content h1 {
+          font-size: 64px;
+          margin: 0;
+          letter-spacing: 8px;
+        }
+
+        .hero-content p {
+          font-size: 20px;
+          margin-top: 10px;
+          letter-spacing: 8px;
+        }
+
+        .card-img {
+          width: 100%;
+          height: 180px;
+          overflow: hidden;
+        }
+
+        .card-img img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .updates-section {
+          width: 100%;
+          box-sizing: border-box;
+          padding: 40px;
+          background-color: rgba(245, 245, 220, 0.85);
+          margin: 0 auto;
+          border-radius: 0;
+          box-shadow: none;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .updates-section h2 {
+          text-align: center;
+          color: #ff6b6b;
+          margin-bottom: 30px;
+          font-size: 28px;
+          width: 100%;
+
+          border-bottom: 1px solid #ccc; 
+          padding-bottom: 15px;
+        }
+
+        .updates-container {
+          width: 100%;
+          max-height: 400px;
+          overflow-y: auto;
+          padding-right: 10px;
+
+          scrollbar-width: thin;
+          scrollbar-color: #ffcccc #f1f1f1;
+        }
+
+        .update-item {
+          background: white;
+          padding: 20px;
+          border-radius: 8px;
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+          margin-bottom: 20px;
+          border-left: 4px solid #ff6b6b;
+        }
+
+        .update-date {
+          font-size: 12px;
+          color: #999;
+          margin-bottom: 8px;
+          display: block;
+        }
+
+        .update-content {
+          font-size: 15px;
+          color: #333;
+          line-height: 1.6;
+        }
+
+        .update-img {
+          width: 100%;
+          max-width: 300px;
+          border-radius: 4px;
+          margin-top: 10px;
+          display: block;
+        }
+
+        .gallery-img {
+          cursor: pointer;
+          transition: transform 0.3s ease;
+        }
+
+        .gallery-img:hover {
+          transform: scale(1.02); 
+        }
+
+
+        .img-modal {
+          display: none; 
+          position: fixed; 
+          z-index: 9999; 
+          left: 0; top: 0;
+          width: 100%; height: 100%;
+          background-color: rgba(0, 0, 0, 0.85); 
+          overflow: auto;
+          animation: fadeIn 0.3s; 
+        }
+
+        .img-modal-content {
+          display: block;
+          margin: 5% auto; 
+          max-width: 90%;
+          max-height: 80vh;
+          border-radius: 8px;
+          box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+          animation: zoomIn 0.3s; 
+        }
+
+        .img-modal-close {
+          position: absolute;
+          top: 20px; right: 35px;
+          color: #fff;
+          font-size: 40px;
+          font-weight: bold;
+          cursor: pointer;
+          transition: color 0.3s;
+        }
+
+        .img-modal-close:hover { color: #ff6b6b; }
+
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes zoomIn { from { transform: scale(0.8); } to { transform: scale(1); } }
+
+.memory-banner {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    background: linear-gradient(135deg, #87CEEB 0%, #E0F6FF 100%); 
+    border-radius: 16px;
+    padding: 20px 30px;
+    margin: 40px 0;
+    text-decoration: none; 
+    color: #333;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease; 
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.memory-section {
+    background-color: rgba(245, 245, 220, 0.85);  
+    padding: 40px 0; 
+    width: 100%; 
+}
+
+.memory-banner:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 25px rgba(255,182,193,0.3); 
+    background: linear-gradient(135deg, #63b3ed 0%, #90cdf4 100%); 
+}
+
+.banner-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.banner-icon {
+    font-size: 2.5rem;
+    background: white;
+    padding: 10px;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.banner-text h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #d63384; 
+}
+
+.banner-text p {
+    margin: 5px 0 0;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.banner-arrow {
+    font-size: 1.5rem;
+    color: #d63384;
+    transition: transform 0.3s ease;
+}
+
+.memory-banner:hover .banner-arrow {
+    transform: translateX(10px); 
+}
+
+    </style>
+  <meta charset="UTF-8">
+  <title>个人资历和介绍</title>
+</head>
+<body>
+  <audio id="bgMusic" src="simple.mp3" loop preload="auto"></audio>
+
+  <div class="hero">
+    <div class="hero-content">
+      <h1>亦</h1>
+      <p>个人主页</p>
+    </div>
+  </div>
+
+  <div class="profile-card">
+
+    <div class="container">
+
+      <div class="left-side">
+        <h1>个人简介</h1>
+        
+        <p><span class="label">昵称：</span>亦</p>
+        <p><span class="label">爱好：</span>手机数码、计算机</p>
+        <p><span class="label">性格：</span>沉稳内敛</p>
+        <p><span class="label">个性签名：</span>别来无恙</p>
+        <p><span class="label">座右铭：</span>捐躯赴国难，视死忽如归</p>
+        <p><span class="label">所在地：</span>广东广州</p>
+        <p><span class="label">故乡：</span>广东清远</p>
+    </div>
+
+    <div class="right-side">
+      <h1>个人能力</h1>
+
+      <p><span class="label">网页开发：</span>掌握HTML/CSS基础丨能够独立搭建静态网页</p>
+      <p><span class="label">编程基础：</span>具备Python基础丨掌握基本语法和逻辑</p>
+      <p><span class="label">办公软件：</span>精通WPS丨能够快速整理与分析数据</p>
+      <p><span class="label">个人特质：</span>学习能力快，动手能力好，充满探索欲</p>
+    </div>
+
+    </div>
+  </div>
+
+  <div class="portfolio-section">
+    <h2>作品展示</h2>
+    <hr>
+    <div class="portfolio-grid">
+
+      <div class="card">
+        <div class="card-img">
+          <img src="images/web.jpg" alt="个人网页开发" class="gallery-img">
+        </div>
+        <h3>个人网页开发</h3>
+        <p>使用HTML/CSS独立搭建，包含响应式布局与交互设计</p>
+  </div>
+
+  <div class="card">
+    <div class="card-img">
+      <img src="images/python.jpg" alt="Python基础练习" class="gallery-img">
+    </div>
+    <h3>Python基础练习</h3>
+    <p>完成基础语法学习与简单逻辑脚本编写</p>
+  </div>
+
+  <div class="card">
+    <div class="card-img">
+      <img src="images/wps.jpg" alt="WPS数据处理" class="gallery-img">
+    </div>
+    <h3>WPS数据处理</h3>
+    <p>高效整理复杂表格，制作可视化演示文稿</p>
+  </div>
+
+    </div>
+  </div>
+
+  <div class="updates-section">
+    <h2>最新动态</h2>
+
+    <div class="updates-container">
+
+      <div class="update-item">
+        <span class="update-date">2026-11-26</span>
+        <div class="update-content">
+          网站基础已完工
+        </div>
+      </div>
+
+    <div class="update-item">
+      <span class="update-date">2026-11-26</span>
+      <div class="update-content">
+        脚本练习，还不赖
+        <img src="images/python.jpg" alt="代码图" class="update-img">
+      </div>
+    </div>
+
+    <div class="update-item">
+      <span class="update-date">2026-11-27</span>
+      <div class="update-content">
+        开始进行内容补充。
+      </div>
+    </div>
+
+    </div>
+  </div>
+
+
+<div class="memory-section">
+
+  <a href="memory/memory.html" class="memory-banner">
+    <div class="banner-content">
+        <span class="banner-icon">📸</span>
+        <div class="banner-text">
+            <h3>进入我的回忆相册</h3>
+            <p>点击查看那些珍贵的瞬间...</p>
+        </div>
+    </div>
+    <div class="banner-arrow">→</div>
+</a>
+
+</div>
+
+
+  <footer class="contact-section">
+    <h2>联系方式</h2>
+    <hr>
+    <div class="contact-info">
+      <div class="contact-item">
+        <span class="icon">📧</span>
+        <span class="text">邮箱：17520050326@163.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="icon">ℹ️</span>
+        <span class="text">微信：17520050326</span>
+      </div>
+      <div class="contact-item">
+        <span class="icon">📍</span>
+        <span class="text">坐标：广东省广州市</span>
+      </div>
+    </div>
+    <p class="copyright">2026 亦丨用心搭建™️</p>
+  </footer>
+
+    <div id="imgModal" class="img-modal">
+      <span class="img-modal-close">&times;</span>
+      <img class="img-modal-content" id="imgModalContent">
+    </div>
+
+<script>
+const modal = document.getElementById('imgModal');
+const modalImg = document.getElementById('imgModalContent');
+const closeBtn = document.querySelector('.img-modal-close');
+
+document.querySelectorAll('.gallery-img').forEach(img => {
+  img.addEventListener('click', function() {
+    modal.style.display = 'block'; 
+    modalImg.src = this.src; 
+  });
+});
+
+closeBtn.addEventListener('click', function() {
+  modal.style.display = 'none';
+});
+
+modal.addEventListener('click', function(e) {
+  if (e.target === modal) {
+    modal.style.display = 'none';
+  }
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && modal.style.display === 'block') {
+    modal.style.display = 'none';
+  }
+});
+</script>
+
+        <script>
+          const music = document.getElementById('bgMusic');
+
+          function playMusicOnce() {
+            music.volume = 0.3;
+            music.play();
+
+            document.removeEventListener('click',playMusicOnce);
+          }
+
+          document.addEventListener('click',playMusicOnce);
+        </script>
+</body>
+</html>
